@@ -1,0 +1,24 @@
+<div class="saved-cities">
+  <h2>Saved Cities</h2>
+
+  <div *ngIf="savedCities.length === 0">No saved cities.</div>
+
+  <div *ngFor="let city of savedCities; let i = index" class="city-card">
+    <div class="city-header">
+      <strong>{{ city.name }}</strong>
+      <button (click)="removeCity(i)">Remove</button>
+      <button (click)="refreshCity(city)">Refresh</button>
+    </div>
+
+    <div *ngIf="loadingMap[city.name]">Loading...</div>
+
+    <div *ngIf="weatherMap[city.name]" class="weather">
+      <img *ngIf="weatherMap[city.name].icon" [src]="weatherMap[city.name].icon" alt="icon" />
+      <div>Temperature: {{ weatherMap[city.name].temperature }} °C</div>
+      <div>Weather: {{ weatherMap[city.name].description }}</div>
+      <div>Wind: {{ weatherMap[city.name].wind_speed }} km/h</div>
+    </div>
+
+    <div *ngIf="errorMap[city.name]" class="error">{{ errorMap[city.name] }}</div>
+  </div>
+</div>

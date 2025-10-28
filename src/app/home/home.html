@@ -1,0 +1,24 @@
+<!-- ...existing code... -->
+<div class="container">
+  <div class="card mt-5 mx-auto" style="max-width: 720px;">
+    <div class="card-body">
+      <h3 class="card-title text-center mb-4">Search Area for the Weather</h3>
+
+      <div class="input-group mb-3">
+        <input [(ngModel)]="city" placeholder="Enter city name" class="form-control" />
+        <button (click)="getWeather()" class="btn btn-primary">Get Weather</button>
+        <button (click)="saveCity()" class="btn btn-success">Save</button>
+      </div>
+
+      <div *ngIf="weatherData" class="text-center mt-3">
+        <h4>{{ weatherData.location.name }}, {{ weatherData.location.country }}</h4>
+        <p>Temperature: {{ weatherData.current.temperature }} °C</p>
+        <p>Condition: {{ weatherData.current.weather_descriptions[0] }}</p>
+        <img [src]="weatherData.current.weather_icons[0]" alt="Weather icon" />
+      </div>
+
+      <p *ngIf="errorMessage" class="text-danger mt-3">{{ errorMessage }}</p>
+    </div>
+  </div>
+</div>
+<!-- ...existing code... -->
